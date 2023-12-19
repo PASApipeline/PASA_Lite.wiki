@@ -26,7 +26,7 @@ PASA alignment validation uses the PASA.alignmentValidator utility.  Usage is as
 #
 #
 #
-####
+####  Options ####
 #
 #  Required:
 #
@@ -37,7 +37,7 @@ PASA alignment validation uses the PASA.alignmentValidator utility.  Usage is as
 #  Optional:
 #
 #   --CPU <int>                          : max number of concurrent threads (default: 2)
-## 
+# 
 #   --transcribed_is_aligned_orient      : flag, indicating strand-specific and transcripts 
 #                                        already oriented accordingly.  (default, not 
 #                                        trusting aligned orientation, define transcribed 
@@ -57,6 +57,7 @@ PASA alignment validation uses the PASA.alignmentValidator utility.  Usage is as
 #
 #
 ######################################################################################################
+
 
 ```
 
