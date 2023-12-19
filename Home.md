@@ -15,6 +15,13 @@ cd PASA_Lite
 make
 ```
 
+## Additional installation requirements:
+
+Install the following python modules:
+```
+    pip install leidenalg igraph argparse
+```
+
 
 # Running PASA_Lite
 
