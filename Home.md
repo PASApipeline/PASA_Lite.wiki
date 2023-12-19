@@ -26,7 +26,7 @@ There are currently two steps to running PASA_Lite:
 
 These steps are detailed below.
 
-## 1. PASA alignment validation
+## 1. PASA Alignment Validation
 
 PASA alignment validation uses the PASA.alignmentValidator utility.  Usage is as follows:
 
@@ -85,4 +85,39 @@ Alignment files in gtf or gff3 alignment format are analyzed and partitioned int
 A companion '${out_prefix}.align_stats.tsv' file provides a summary of the parameters for each alignment and validation status. For each alignment that fails validation, an explanation is included.
 
   
+## 2. PASA Alignment Assembly 
+
+Using the valid alignments from above, perform alignment assembly using 'PASA.alignmentAssembler'. The full usage info is below:
+
+
+```
+#####################################################################
+#
+#  usage: ../PASA.alignmentAssembler [opts] pasa_lite.valid_alignments.gtf
+#
+#
+#  Optional:
+#
+#   --CPU <int>                          : max number of concurrent threads (default: 2)
+#
+#   --out_prefix <string>                : prefix for output file names (default: 'pasa_lite')
+#
+#   --min_pct_small_shared <int>  : minimum percent of shared exon shared between two isoforms
+#                                          to be joined into the same gene cluster.
+#                                          min_pct = ( shared_seq_len / shorter_isoform_len) * 100
+#                                          (default: 50)
+#
+#   --min_pct_large_shared <int>  : same as above for longer isoform length. (default: 20)
+#
+#
+#  Note: As is the PASA tradition, spliced transcripts having non-consensus dinucleotide splice sites
+#        are  treated as invalid.   (accepted pairs restricted to: GT-AG, GC-AG, and AT-AC)
+#
+#   --debug                              : debug mode, highly verbose
+#
+######################################################################################################
+
+```
+
+
 
