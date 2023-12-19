@@ -75,8 +75,14 @@ PASA alignment validation uses the PASA.alignmentValidator utility.  Usage is as
 
 ```
 
-Alignment files in gtf or gff3 alignment format are analyzed and partitioned into those alignments that meet the validation criteria and those that do not, generating two output files
+Alignment files in gtf or gff3 alignment format are analyzed and partitioned into those alignments that meet the validation criteria and those that do not, generating two output files:
 
 ```
-    
+    ${out_prefix}.valid_alignments.gtf
+    ${out_prefix}.invalid_alignments.gtf
+```
+
+A companion '${out_prefix}.align_stats.tsv' file provides a summary of the parameters for each alignment and validation status. For each alignment that fails validation, an explanation is included.
+
+  
 
