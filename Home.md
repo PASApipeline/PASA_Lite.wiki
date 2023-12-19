@@ -2,6 +2,20 @@ Welcome to the PASA_Lite wiki!
 
 PASA_Lite provides access to PASA alignment validation and alignment assembly without requiring execution of the complete PASA pipeline. Eventually, it may support annotation refinement steps as well.
 
+
+# Installing PASA_Lite
+
+For now, installing PASA lite involves pulling the code from GitHub recursively (so submodules are included), and then running Make to build the software.
+
+```
+git clone --recursive https://github.com/PASApipeline/PASA_Lite.git
+
+cd PASA_Lite
+
+make
+```
+
+
 # Running PASA_Lite
 
 There are currently two steps to running PASA_Lite:
@@ -61,5 +75,8 @@ PASA alignment validation uses the PASA.alignmentValidator utility.  Usage is as
 
 ```
 
+Alignment files in gtf or gff3 alignment format are analyzed and partitioned into those alignments that meet the validation criteria and those that do not, generating two output files
 
+```
+    
 
