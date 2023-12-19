@@ -84,6 +84,10 @@ PASA alignment validation uses the PASA.alignmentValidator utility.  Usage is as
 
 >Parallelization involves each --CPU thread targeting a different genomic contig for alignment validations.
 
+If your inputs are form another assembler like Isoquant, StringTie, or other, consider the following:
+
+- generate your input transcript.fasta sequence using the utility available (see Miscellaneous section below).
+- set '--min_per_id 0' and '--min_percent_aligned 0' to avoid using these parameters for validation. Only splice dinucleotides will be examined.
 
 Alignment files in gtf or gff3 alignment format are analyzed and partitioned into those alignments that meet the validation criteria and those that do not, generating two output files:
 
@@ -139,5 +143,16 @@ The alignment assembly step operates as follows:
 Once the assembly completes, there will be a single output file: '${out_prefix}.pasa_assembled_alignments.gtf'.
 
 
+# Miscellaneous Utilities
 
+## Extracting transcript fasta sequences from GTF files
+
+Transcript fasta sequences can be extracted from the gtf files using:
+
+```
+   ${PASA_Lite_Dir}/util/gfx_alignment_to_cdna_fasta.pl pasa_lite.pasa_assembled_alignments.gtf genome_sample.fasta > pasa_lite.pasa_assembled_alignments.fasta
+```
+
+You could use this to also generate the transcript.fasta file needed for the initial alignment validation step in the case your input gtfs derive from other transcript reconstructions (eg. from Isoquant with ISO-seq data)
+ 
 
