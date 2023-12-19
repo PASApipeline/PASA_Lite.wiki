@@ -4,17 +4,29 @@ PASA_Lite provides access to PASA alignment validation and alignment assembly wi
 
 # Running PASA_Lite
 
-## PASA alignment validation
+There are currently two steps to running PASA_Lite:
+
+1. Alignment validation: PASA only wants to assemble transcripts that meet certain validation criteria, which include having consensus dinucleotide splice sites, minimum percent identity and minimum percent length aligned.
+
+2. Alignment assembly: the valid subset of alignments are then assembled using the PASA alignment assembler.
+
+These steps are detailed below.
+
+## 1. PASA alignment validation
 
 PASA alignment validation uses the PASA.alignmentValidator utility.  Usage is as follows:
 
 ```
-#####################################################################
-
- usage: ./PASA.alignmentValidator  --genome genome.fasta [opts] Isoquant_sampleA.gtf [Isoquant_sampleB.gtf ...] 
-
-
-######################################################################################################
+############################################################################################################
+#
+#  usage: ./PASA.alignmentValidator  --genome genome.fasta 
+#            --transcripts transcripts.fasta 
+#                [opts] 
+#                Isoquant_sampleA.gtf [Isoquant_sampleB.gtf ...] 
+#
+#
+#
+####
 #
 #  Required:
 #
@@ -46,7 +58,7 @@ PASA alignment validation uses the PASA.alignmentValidator utility.  Usage is as
 #
 ######################################################################################################
 
-
 ```
+
 
 
