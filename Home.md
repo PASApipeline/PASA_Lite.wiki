@@ -75,6 +75,9 @@ PASA alignment validation uses the PASA.alignmentValidator utility.  Usage is as
 
 ```
 
+>Parallelization involves each --CPU thread targeting a different genomic contig for alignment validations.
+
+
 Alignment files in gtf or gff3 alignment format are analyzed and partitioned into those alignments that meet the validation criteria and those that do not, generating two output files:
 
 ```
@@ -110,14 +113,24 @@ Using the valid alignments from above, perform alignment assembly using 'PASA.al
 #   --min_pct_large_shared <int>  : same as above for longer isoform length. (default: 20)
 #
 #
-#  Note: As is the PASA tradition, spliced transcripts having non-consensus dinucleotide splice sites
-#        are  treated as invalid.   (accepted pairs restricted to: GT-AG, GC-AG, and AT-AC)
-#
 #   --debug                              : debug mode, highly verbose
 #
 ######################################################################################################
 
 ```
+
+The alignment assembly step operates as follows:
+
+-  Alignments are first clustered according to exon overlap align each strand of the genome to define alignment piles.
+-  Within each pile of alignments, we define clusters of alignments to assemble:
+    -  if two alignments overlap and have --min_pct_small_shared and --min_pct_large_shared overlap, an edge is created to connect them in a graph.
+    -  after defining all edges in the graph, Leiden clustering is performed to define clusters of alignments to target for assembly.
+    -  each Leiden cluster of alignments is assembled using PASA to generate PASA alignment assemblies.
+
+>Parallelization involves each --CPU thread targeting a different genomic contig for alignment assembly.
+
+Once the assembly completes, there will be a single output file: '${out_prefix}.pasa_assembled_alignments.gtf'.
+
 
 
 
