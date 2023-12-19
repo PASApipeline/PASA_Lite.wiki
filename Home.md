@@ -9,12 +9,9 @@ PASA_Lite provides access to PASA alignment validation and alignment assembly wi
 PASA alignment validation uses the PASA.alignmentValidator utility.  Usage is as follows:
 
 ```
-./PASA.alignmentValidator 
-GXF files: 
-
 #####################################################################
 
- usage: ./PASA.alignmentValidator  --genome genome.fasta [opts] Trinity_gmap.gff3 [Cufflinks.gtf ...]
+ usage: ./PASA.alignmentValidator  --genome genome.fasta [opts] Isoquant_sampleA.gtf [Isoquant_sampleB.gtf ...] 
 
 
 ######################################################################################################
