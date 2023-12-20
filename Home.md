@@ -155,4 +155,25 @@ Transcript fasta sequences can be extracted from the gtf files using:
 
 You could use this to also generate the transcript.fasta file needed for the initial alignment validation step in the case your input gtfs derive from other transcript reconstructions (eg. from Isoquant with ISO-seq data)
  
+## Viewing alignment assemblies in IGV
+
+It's possible to load the gtf file directly into IGV, but it's not very efficient for IGV to use the data in that format.  Instead, IGV will be much faster by using a tabix-indexed bed file.
+
+To convert the gtf to bed format (and coordinate sort it), perform the following:
+
+```
+   ${PASA_Lite_Dir}/util/gtf_to_bed_format.pl pasa_lite.pasa_assembled_alignments.gtf  | \
+          sort -k1,1 -k2,2g -k3,3g > pasa_lite.pasa_assembled_alignments.bed
+```
+
+and follow this with bgzip compression and tabix indexing:
+
+```
+    bgzip pasa_lite.pasa_assembled_alignments.bed
+    tabix pasa_lite.pasa_assembled_alignments.bed.gz
+```
+
+Then, try loading the .bed.gz file into IGV for viewing.  Be sure to keep the .bed.gz.tbi tabix index in the same directory.
+
+
 
