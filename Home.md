@@ -22,6 +22,9 @@ Install the following python modules:
     pip install leidenalg igraph argparse
 ```
 
+An installation of [samtools](https://www.htslib.org/) is also required.
+
+
 
 # Running PASA_Lite
 
